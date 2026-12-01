@@ -396,6 +396,23 @@ section.sec { padding-block: clamp(64px, 9vw, 112px); position: relative; }
 .agents-row .arrow { color: var(--dim); font-size: .66rem; }
 @media (max-width: 520px) { .ny { grid-template-columns: minmax(0, 1fr); } .side { grid-template-columns: auto minmax(0, 1fr); align-items: stretch; } }
 
+/* winners call preview */
+.call { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; }
+.talk { padding: 14px; display: grid; gap: 9px; align-content: start; min-width: 0; }
+.talk-h { display: flex; justify-content: space-between; gap: 8px; color: var(--dim); font-size: .62rem; font-family: var(--mono); }
+.live-dot { display: inline-flex; align-items: center; gap: 6px; color: var(--bad); }
+.live-dot i { width: 6px; height: 6px; border-radius: 50%; background: var(--bad); animation: blink 1.2s infinite; }
+.msg { max-width: 94%; padding: 8px 11px; border-radius: 11px; font-size: .74rem; line-height: 1.42; color: #E2E8F0; }
+.msg em { display: block; margin-bottom: 2px; font-style: normal; font-family: var(--mono); font-size: .58rem; letter-spacing: .08em; }
+.msg.ai { background: rgba(40,188,246,.09); border: 1px solid rgba(40,188,246,.32); }
+.msg.ai em { color: var(--cyan); }
+.msg.me { justify-self: end; background: rgba(148,163,184,.08); border: 1px solid var(--line-2); }
+.msg.me em { color: var(--dim); }
+.wave { display: flex; align-items: center; gap: 3px; height: 22px; }
+.wave i { width: 3px; height: 100%; border-radius: 2px; background: var(--aqua); animation: wave 1s ease-in-out infinite; animation-delay: calc(var(--k) * .08s); }
+@keyframes wave { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+@media (max-width: 520px) { .call { grid-template-columns: minmax(0, 1fr); } }
+
 /* msme flow preview */
 .flow { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .8fr) minmax(0, 1fr); align-items: center; gap: 10px; padding: 18px 12px; min-height: 300px; }
 .flow-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
@@ -862,7 +879,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
       <div class="sec-head" data-reveal>
         <span class="eyebrow mono"><i></i>Featured projects</span>
         <h2>Products I've <span class="grad-text">built</span></h2>
-        <p>Multi-agent platforms across legal tech, operations and finance, each with a full product around it.</p>
+        <p>Multi-agent platforms and voice AI across legal tech, operations and finance, each with a full product around it.</p>
       </div>
 
       <div class="projects">
@@ -879,7 +896,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
             </ul>
             <ul class="pills"><li>LangGraph</li><li>Gemini</li><li>FastAPI</li><li>Next.js</li><li>MongoDB</li><li>LiveKit</li></ul>
             <div class="proj-links">
-              <a class="btn shimmer sm" href="https://nyayai-tnn.vercel.app" target="_blank" rel="noopener">Live demo <svg class="i"><use href="#i-arrow"/></svg></a>
+              <a class="btn shimmer sm" href="https://www.youtube.com/watch?v=P_vCs8Bc5lw" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Watch demo</a>
               <a class="btn sm" href="https://github.com/vyankateshjadhav1/codelite-2-nyayAI" target="_blank" rel="noopener"><svg class="i f"><use href="#i-github"/></svg>Code</a>
               <span class="proj-stat"><b>~50%</b>faster review</span>
             </div>
@@ -920,6 +937,47 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
           </div>
         </article>
 
+        <!-- Winners Law Firm: AI calling assistant -->
+        <article class="proj card beam feature" id="winners" data-reveal>
+          <div class="win tilt">
+            <div class="win-bar"><i></i><i></i><i></i><span>winners-law-firm · incoming call</span></div>
+            <div class="win-body">
+              <div class="call">
+                <div class="talk panel">
+                  <div class="talk-h"><span class="live-dot"><i></i>LIVE CALL</span><span>SAMPLE FROM DEMO</span></div>
+                  <div class="msg ai"><em>AI RECEPTIONIST</em>Thank you for calling Winners Law Firm. How can I help you today?</div>
+                  <div class="msg me"><em>CALLER</em>Criminal lawyer, on 12th of October, 4 PM.</div>
+                  <div class="msg ai"><em>AI RECEPTIONIST</em>We only book on weekdays, so Sunday isn't available. The nearest slot is Monday at 4 PM.</div>
+                  <div class="wave" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i></div>
+                </div>
+                <div class="side">
+                  <div class="mini-list panel">
+                    <div><span>Service</span><b>Criminal law</b></div>
+                    <div><span>Length</span><b>60 min</b></div>
+                    <div><span>Slot</span><b>Mon 4:00 PM</b></div>
+                    <div><span>Status</span><b style="color:var(--good)">Confirmed</b></div>
+                  </div>
+                  <div class="insight"><b>Synced</b>to Google Calendar</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="proj-copy">
+            <div class="tagrow"><span class="tag-solid">CLIENT WORK</span><span class="tag-text">VOICE AI · LAW FIRM</span></div>
+            <h3>AI Calling Assistant<small>An AI phone receptionist built for Winners Law Firm</small></h3>
+            <p>Callers ring the firm and an AI receptionist answers in a natural voice, works out what legal help they need and books the consultation, with no one on the line.</p>
+            <ul class="checks">
+              <li><svg class="i"><use href="#i-check"/></svg>Understands the service asked for (advice, corporate, family, civil or criminal) and sets the right consultation length</li>
+              <li><svg class="i"><use href="#i-check"/></svg>Applies the firm's booking rules, such as weekdays 10 AM to 9 PM, and offers the nearest open slot instead</li>
+              <li><svg class="i"><use href="#i-check"/></svg>Reads the name and number back to confirm, then books it and syncs it to Google Calendar with a call summary</li>
+            </ul>
+            <ul class="pills"><li>Voice AI</li><li>Sarvam</li><li>Google Calendar</li><li>Hindi + English</li></ul>
+            <div class="proj-links">
+              <a class="btn shimmer sm" href="https://www.youtube.com/watch?v=DKCaGh8eha0" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Watch demo</a>
+            </div>
+          </div>
+        </article>
+
         <!-- FinAI -->
         <article class="proj card spot" id="finai" data-reveal>
           <div class="win tilt">
@@ -927,7 +985,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
             <div class="win-body">
               <div class="fin">
                 <div class="crew panel">
-                  <div class="crew-h"><span>CREWAI TEAM</span><span>LIVE</span></div>
+                  <div class="crew-h"><span>CREWAI TEAM</span><span>DEMO</span></div>
                   <div class="ca">CA Agent<small>orchestrator</small></div>
                   <svg class="crew-lines" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 C50 14 17 12 17 26"/><path d="M50 0 V26"/><path d="M50 0 C50 14 83 12 83 26"/></svg>
                   <div class="crew-row"><span style="--k:0">ITR</span><span style="--k:1">Assets</span><span style="--k:2">Equity</span></div>
@@ -966,7 +1024,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
             </ul>
             <ul class="pills"><li>CrewAI</li><li>Cerebras</li><li>FastAPI</li><li>Next.js</li><li>AWS S3</li><li>Recharts</li></ul>
             <div class="proj-links">
-              <a class="btn shimmer sm" href="https://www.youtube.com/watch?v=zZvB0BgM5pQ" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Watch demo</a>
+              <a class="btn shimmer sm" href="https://www.youtube.com/watch?v=F-U0cMS5rqY" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Watch demo</a>
               <a class="btn sm" href="https://github.com/vyankateshjadhav1/finai-wemakedevs" target="_blank" rel="noopener"><svg class="i f"><use href="#i-github"/></svg>Code</a>
             </div>
           </div>
@@ -991,7 +1049,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
             </div>
           </div>
           <div class="proj-copy">
-            <div class="tagrow"><span class="tag-solid">LIVE</span><span class="tag-text">OPERATIONS AI · WHATSAPP</span></div>
+            <div class="tagrow"><span class="tag-solid">TEAM PROJECT</span><span class="tag-text">OPERATIONS AI · WHATSAPP</span></div>
             <h3>MSME Ops AI<small>Decision-making AI agents for small businesses</small></h3>
             <p>Customers and staff message the business on WhatsApp or chat, and a LangGraph router hands each message to the right specialist agent.</p>
             <ul class="checks">
@@ -1001,7 +1059,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
             </ul>
             <ul class="pills"><li>LangGraph</li><li>Gemini</li><li>FastAPI</li><li>Next.js</li><li>MongoDB</li><li>Twilio</li></ul>
             <div class="proj-links">
-              <a class="btn shimmer sm" href="https://the-neural-network-operationand-ai.vercel.app/" target="_blank" rel="noopener">Live demo <svg class="i"><use href="#i-arrow"/></svg></a>
+              <a class="btn shimmer sm" href="https://www.youtube.com/watch?v=2kTMCh8LW1M" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Watch demo</a>
               <a class="btn sm" href="https://github.com/vyankateshjadhav1/Msme-operations-ai" target="_blank" rel="noopener"><svg class="i f"><use href="#i-github"/></svg>Code</a>
             </div>
           </div>
